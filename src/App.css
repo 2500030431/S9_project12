@@ -1,0 +1,164 @@
+/* ===== BASE RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+/* ===== TRANSPARENT BACKGROUND MOOD ===== */
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(120deg, rgba(99,102,241,0.35), rgba(168,85,247,0.35)),
+    url("https://images.unsplash.com/photo-1517816428104-797678c7cf0e");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  /* CENTER EVERYTHING */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* ===== MAIN BUTTONS (PAGE 0) ===== */
+.main-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ===== OVERLAY (SOFT DARK) ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== FLOATING GLASS BOX ===== */
+.modal {
+  width: 380px;
+  padding: 32px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  color: #e5edf5;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ===== TITLE ===== */
+.modal h2 {
+  text-align: center;
+  margin-bottom: 26px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ===== TABLE FORM ===== */
+.modal table {
+  width: 100%;
+}
+
+.modal td {
+  padding: 10px 0;
+}
+
+/* ===== INPUTS ===== */
+.modal input {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: rgba(60, 60, 62, 0.95);
+  transition: box-shadow 0.25s ease;
+}
+
+.modal input:focus {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.6);
+}
+
+/* ===== BUTTON ROW ===== */
+.actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  flex: 1;
+  padding: 13px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+/* Cancel */
+.actions button:first-child {
+  background: rgba(255, 255, 255, 0.25);
+  color: #f9fafb;
+}
+
+/* Primary */
+.actions button:last-child {
+  background: linear-gradient(135deg, #6366f1, #22d3ee);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(34, 211, 238, 0.55);
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* ===== MAIN PAGE BUTTONS ===== */
+button:not(.actions button) {
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+  color: white;
+  border-radius: 18px;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard {
+  margin-top: 0; /* remove extra top margin */
+  text-align: center;
+  color: #f9fafb;
+
+  /* Center dashboard content */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 10vh;
+}
+
+.dashboard h1 {
+  margin-bottom: 5px;
+}
+
+.dashboard button {
+  margin-top: 26px;
+  background: linear-gradient(135deg, #f472b6, #fb7185);
+  box-shadow: 0 12px 30px rgba(244, 114, 182, 0.55);
+}
